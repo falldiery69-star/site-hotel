@@ -1,0 +1,6 @@
+{
+  "name": "L'Échappée",
+  "description": "Site vitrine cinématographique de l'hôtel-boutique de luxe L'Échappée avec vidéo synchronisée au défilement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

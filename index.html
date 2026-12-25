@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>L'Échappée — Un séjour hors du temps</title>
+    <meta
+      name="description"
+      content="L'Échappée, hôtel-boutique confidentiel. Suites pensées comme des refuges, luxe du silence et table d'exception."
+    />
+    <meta property="og:title" content="L'Échappée — Un séjour hors du temps" />
+    <meta
+      property="og:description"
+      content="Découvrez L'Échappée : une parenthèse hors du temps entre suites confidentielles, bassin de basalte et haute gastronomie."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#12110F" />
+
+    <!-- Google Fonts: Cormorant Garamond (titres) & Manrope (corps de texte) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ======================================================================
+         1. Variables de design & réinitialisation
+         ====================================================================== */
+      :root {
+        --bg: #12110F;
+        --bg-soft: #191714;
+        --ivory: #F4F1EA;
+        --ivory-muted: rgba(244, 241, 234, 0.72);
+        --ivory-subtle: rgba(244, 241, 234, 0.48);
+        --gold: #C8A97E;
+        --gold-soft: rgba(200, 169, 126, 0.34);
+        --hairline: rgba(244, 241, 234, 0.14);
+
+        --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --nav-height: 76px;
+        --stage-height: 560vh;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--bg);
+        color: var(--ivory);
+        font-family: var(--font-body);
+        font-size: 16px;
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--ivory);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.65;
+        font-weight: 300;
+        letter-spacing: 0.01em;
+      }
+
+      ::selection {
+        background-color: var(--gold);
+        color: var(--bg);
+      }
+
+      a,
+      button {
+        color: inherit;
+        font-family: inherit;
+        text-decoration: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 1px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      /* Lien d'évitement accessibilité */
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 24px;
+        z-index: 1000;
+        padding: 12px 20px;
+        background: var(--bg);
+        color: var(--ivory);
+        border: 1px solid var(--gold);
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        transition: top 180ms var(--ease-out-expo);
+      }
+
+      .skip-link:focus {
+        top: 16px;
+      }
+
+      /* ======================================================================
+         2. Navigation supérieure minimaliste (Brand + CTA "Réserver")
+         ====================================================================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: var(--nav-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(24px, 5vw, 64px);
+        transition:
+          background-color 260ms var(--ease-out-expo),
+          border-color 260ms var(--ease-out-expo),
+          backdrop-filter 260ms var(--ease-out-expo);
+        border-bottom: 1px solid transparent;
+      }
+
+      .site-header.is-scrolled {
+        background-color: rgba(18, 17, 15, 0.72);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-color: rgba(244, 241, 234, 0.08);
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-size: clamp(1.375rem, 2vw, 1.75rem);
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        line-height: 1;
+        color: var(--ivory);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 180ms var(--ease-out-expo);
+      }
+
+      .brand:hover {
+        color: var(--gold);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 22px;
+        border: 1px solid var(--gold-soft);
+        color: var(--ivory);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          border-color 200ms var(--ease-out-expo),
+          background-color 200ms var(--ease-out-expo),
+          color 200ms var(--ease-out-expo);
+      }
+
+      .nav-cta:hover {
+        background-color: var(--gold);
+        border-color: var(--gold);
+        color: var(--bg);
+      }
+
+      /* Ligne fine de progression du défilement (transform uniquement) */
+      .scroll-progress {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        z-index: 101;
+        height: 1px;
+        background-color: var(--gold);
+        transform-origin: left center;
+        transform: scaleX(0);
+        opacity: 0.72;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      /* ======================================================================
+         3. Scène média fixe (Vidéo scrubbée + voile de contraste + fallback)
+         ====================================================================== */
+      .media-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100lvh;
+        overflow: hidden;
+        background-color: var(--bg);
+        pointer-events: none;
+      }
+
+      /* Vidéo pilotée par scroll — aucun autoplay */
+      .scrub-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        background-color: var(--bg);
+        opacity: 0;
+        transition: opacity 600ms var(--ease-out-expo);
+        will-change: opacity;
+      }
+
+      .scrub-video.is-ready {
+        opacity: 1;
+      }
+
+      /* Fallback visuel si la vidéo échoue ou si les images locales sont absentes */
+      .fallback-gallery {
+        position: absolute;
+        inset: 0;
+        background-color: var(--bg);
+        opacity: 0;
+        transition: opacity 700ms var(--ease-out-expo);
+      }
+
+      html.is-fallback .fallback-gallery {
+        opacity: 1;
+      }
+
+      html.is-fallback .scrub-video {
+        display: none;
+      }
+
+      .fallback-plate {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0;
+        transform: scale(1.03);
+        transition: opacity 900ms var(--ease-out-expo);
+        will-change: opacity, transform;
+      }
+
+      .fallback-plate.is-active {
+        opacity: 0.72;
+        transform: scale(1);
+      }
+
+      /* Voile de contraste charbon #12110F calibré pour la lumière dorée de la vidéo */
+      .media-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(18, 17, 15, 0.72) 0%,
+            rgba(18, 17, 15, 0.44) 30%,
+            rgba(18, 17, 15, 0.48) 68%,
+            rgba(18, 17, 15, 0.84) 100%
+          ),
+          radial-gradient(
+            ellipse at center,
+            rgba(18, 17, 15, 0.42) 0%,
+            rgba(18, 17, 15, 0.68) 100%
+          );
+        pointer-events: none;
+      }
+
+      /* ======================================================================
+         4. Indicateur latéral de chapitres (sobre, cliquable)
+         ====================================================================== */
+      .chapter-rail {
+        position: fixed;
+        right: clamp(20px, 4vw, 48px);
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 18px;
+      }
+
+      .chapter-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 28px;
+        padding: 4px 0 4px 12px;
+        color: var(--ivory-subtle);
+        font-size: 0.6875rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.12em;
+        transition: color 200ms var(--ease-out-expo);
+      }
+
+      .chapter-dot-line {
+        display: block;
+        width: 18px;
+        height: 1px;
+        background-color: rgba(244, 241, 234, 0.28);
+        transform-origin: right center;
+        transition:
+          transform 260ms var(--ease-out-expo),
+          background-color 260ms var(--ease-out-expo);
+      }
+
+      .chapter-dot:hover,
+      .chapter-dot.is-active {
+        color: var(--gold);
+      }
+
+      .chapter-dot.is-active .chapter-dot-line {
+        background-color: var(--gold);
+        transform: scaleX(1.65);
+      }
+
+      /* ======================================================================
+         5. Parcours cinématographique (5 chapitres synchronisés au scroll)
+         ====================================================================== */
+      .cinema-scroll {
+        position: relative;
+        z-index: 10;
+        height: var(--stage-height);
+      }
+
+      .cinema-sticky {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100lvh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: calc(var(--nav-height) + 24px) clamp(24px, 7vw, 112px) 64px;
+        text-align: center;
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        pointer-events: none;
+        will-change: opacity, transform;
+      }
+
+      .scene.is-interactive {
+        pointer-events: auto;
+      }
+
+      .scene-inner {
+        max-width: 780px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .scene-index {
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.24em;
+        color: var(--gold);
+        margin-bottom: clamp(18px, 2.6vh, 28px);
+      }
+
+      .scene-divider {
+        width: 36px;
+        height: 1px;
+        background-color: var(--gold-soft);
+        margin-bottom: clamp(22px, 3vh, 32px);
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(3.15rem, 8.2vw, 7.25rem);
+        font-weight: 300;
+        line-height: 0.96;
+        letter-spacing: 0.04em;
+        color: var(--ivory);
+        text-wrap: balance;
+        text-shadow: 0 2px 28px rgba(18, 17, 15, 0.45);
+        margin-bottom: clamp(18px, 2.8vh, 28px);
+      }
+
+      .hero-subtitle {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: clamp(1.375rem, 2.6vw, 2.15rem);
+        font-weight: 300;
+        line-height: 1.3;
+        letter-spacing: 0.02em;
+        color: rgba(244, 241, 234, 0.88);
+        text-shadow: 0 2px 20px rgba(18, 17, 15, 0.5);
+        margin-bottom: clamp(32px, 5vh, 48px);
+      }
+
+      .scene-heading {
+        font-family: var(--font-display);
+        font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+        font-weight: 300;
+        line-height: 1.08;
+        letter-spacing: 0.015em;
+        color: var(--ivory);
+        text-wrap: balance;
+        max-width: 18ch;
+        text-shadow: 0 2px 28px rgba(18, 17, 15, 0.48);
+        margin-bottom: clamp(20px, 3vh, 28px);
+      }
+
+      .scene-lead {
+        font-family: var(--font-body);
+        font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+        font-weight: 300;
+        line-height: 1.75;
+        letter-spacing: 0.015em;
+        color: rgba(244, 241, 234, 0.86);
+        text-shadow: 0 1px 16px rgba(18, 17, 15, 0.55);
+        max-width: 52ch;
+      }
+
+      /* Bouton subtil (Hero) */
+      .cta-subtle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 28px;
+        color: var(--ivory);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        position: relative;
+        transition: color 200ms var(--ease-out-expo);
+      }
+
+      .cta-subtle::after {
+        content: "";
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 6px;
+        height: 1px;
+        background-color: var(--gold);
+        transform-origin: center;
+        transition: transform 240ms var(--ease-out-expo);
+      }
+
+      .cta-subtle:hover {
+        color: var(--gold);
+      }
+
+      .cta-subtle:hover::after {
+        transform: scaleX(1.18);
+      }
+
+      /* Bouton principal de réservation (Scène finale) */
+      .cta-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        margin-top: clamp(28px, 4vh, 42px);
+        padding: 0 38px;
+        background-color: var(--gold);
+        border: 1px solid var(--gold);
+        color: var(--bg);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transition:
+          background-color 220ms var(--ease-out-expo),
+          color 220ms var(--ease-out-expo),
+          border-color 220ms var(--ease-out-expo);
+      }
+
+      .cta-primary:hover {
+        background-color: transparent;
+        color: var(--ivory);
+        border-color: var(--ivory);
+      }
+
+      /* Repère de défilement en bas du Hero */
+      .scroll-cue {
+        position: fixed;
+        bottom: clamp(24px, 4vh, 40px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: var(--ivory-subtle);
+        font-size: 0.6875rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        pointer-events: none;
+        transition: opacity 400ms var(--ease-out-expo);
+      }
+
+      .scroll-cue-line {
+        width: 1px;
+        height: 36px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+      }
+
+      /* ======================================================================
+         6. Pied de page sobre
+         ====================================================================== */
+      .site-footer {
+        position: relative;
+        z-index: 20;
+        background-color: var(--bg);
+        border-top: 1px solid var(--hairline);
+        padding: 36px clamp(24px, 5vw, 64px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 32px;
+        font-size: 0.8125rem;
+        color: var(--ivory-subtle);
+      }
+
+      .footer-brand {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        letter-spacing: 0.06em;
+        color: var(--ivory);
+      }
+
+      .footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+      }
+
+      .footer-sep {
+        color: rgba(244, 241, 234, 0.24);
+      }
+
+      .footer-link {
+        transition: color 180ms var(--ease-out-expo);
+      }
+
+      .footer-link:hover {
+        color: var(--gold);
+      }
+
+      /* ======================================================================
+         7. Mode fallback statique / prefers-reduced-motion
+         ====================================================================== */
+      html.is-reduced .scrub-video,
+      html.is-reduced .fallback-gallery,
+      html.is-reduced .scroll-cue,
+      html.is-reduced .chapter-rail,
+      html.is-reduced .scroll-progress {
+        display: none;
+      }
+
+      html.is-reduced .cinema-scroll {
+        height: auto;
+      }
+
+      html.is-reduced .cinema-sticky {
+        position: relative;
+        height: auto;
+        overflow: visible;
+        display: block;
+      }
+
+      html.is-reduced .scene {
+        position: relative;
+        min-height: 82vh;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      html.is-reduced .scene:last-of-type {
+        border-bottom: none;
+      }
+
+      /* ======================================================================
+         8. Adaptation mobile & tablettes
+         ====================================================================== */
+      @media (max-width: 768px) {
+        :root {
+          --nav-height: 64px;
+          --stage-height: 500vh;
+        }
+
+        .nav-cta {
+          padding: 0 16px;
+          font-size: 0.75rem;
+          letter-spacing: 0.12em;
+        }
+
+        .chapter-rail {
+          display: none;
+        }
+
+        .scene {
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+
+        .scene-heading {
+          max-width: 15ch;
+        }
+
+        .site-footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      /* Ancres accessibles au défilement dans la piste sticky */
+      .scroll-anchors {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .scroll-anchor {
+        position: absolute;
+        left: 0;
+        width: 1px;
+        height: 1px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#scene-1">Aller au contenu principal</a>
+
+    <!-- Navigation supérieure minimaliste -->
+    <header class="site-header" id="site-header">
+      <a href="#top" class="brand" id="brand-link">L'Échappée</a>
+      <a href="#reservation-anchor" class="nav-cta" id="nav-cta">Réserver</a>
+    </header>
+
+    <!-- Fine barre de progression horizontale sous l'en-tête -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Arrière-plan cinématographique fixe (vidéo scrubbée + fallback) -->
+    <div class="media-layer" aria-hidden="true">
+      <!--
+        Vidéo locale fournie : pilotée directement par la progression du défilement.
+        Si vous déplacez index.html seul, placez le fichier MP4 dans le même dossier
+        et adaptez l'attribut `src` ci-dessous si nécessaire.
+      -->
+      <video
+        id="scrub-video"
+        class="scrub-video"
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+      >
+        <source
+          src="/assets/aistudio/vheer-video-1798200107113_d1580855.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <!--
+        Fallback atmosphérique si la vidéo ne charge pas :
+        5 photographies architecturales fondues dans la pénombre.
+        En mode standalone (sans le dossier /src/assets/images/), `onerror`
+        les masque discrètement pour préserver un fond charbon #12110F pur.
+      -->
+      <div class="fallback-gallery" id="fallback-gallery">
+        <img
+          class="fallback-plate is-active"
+          data-plate="0"
+          src="/src/assets/images/hero_courtyard_dusk_1798201913409.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="fallback-plate"
+          data-plate="1"
+          src="/src/assets/images/suite_refuge_interior_1798201914712.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="fallback-plate"
+          data-plate="2"
+          src="/src/assets/images/silence_spa_pool_1798201912821.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="fallback-plate"
+          data-plate="3"
+          src="/src/assets/images/dining_table_exception_1798201913605.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+        <img
+          class="fallback-plate"
+          data-plate="4"
+          src="/src/assets/images/escape_terrace_night_1798201914269.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+      </div>
+
+      <!-- Voile de contraste charbon #12110F -->
+      <div class="media-scrim"></div>
+    </div>
+
+    <!-- Navigation verticale discrète entre les 5 chapitres -->
+    <nav class="chapter-rail" aria-label="Navigation des chapitres">
+      <button type="button" class="chapter-dot is-active" data-goto="0" aria-label="Chapitre 1 : L'Échappée">
+        <span>01</span>
+        <span class="chapter-dot-line" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="chapter-dot" data-goto="1" aria-label="Chapitre 2 : Les suites">
+        <span>02</span>
+        <span class="chapter-dot-line" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="chapter-dot" data-goto="2" aria-label="Chapitre 3 : Le luxe du silence">
+        <span>03</span>
+        <span class="chapter-dot-line" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="chapter-dot" data-goto="3" aria-label="Chapitre 4 : La table">
+        <span>04</span>
+        <span class="chapter-dot-line" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="chapter-dot" data-goto="4" aria-label="Chapitre 5 : Réservation">
+        <span>05</span>
+        <span class="chapter-dot-line" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <!-- Parcours principal de défilement -->
+    <main id="top">
+      <div class="cinema-scroll" id="cinema-scroll">
+        <!-- Ancres de saut pour les liens internes -->
+        <div class="scroll-anchors" aria-hidden="true">
+          <div class="scroll-anchor" id="anchor-0" style="top: 0%;"></div>
+          <div class="scroll-anchor" id="anchor-1" style="top: 23%;"></div>
+          <div class="scroll-anchor" id="anchor-2" style="top: 46%;"></div>
+          <div class="scroll-anchor" id="anchor-3" style="top: 69%;"></div>
+          <div class="scroll-anchor" id="reservation-anchor" style="top: 96%;"></div>
+        </div>
+
+        <div class="cinema-sticky">
+          <!-- Scène 1 : Hero -->
+          <section class="scene is-interactive" id="scene-1" data-scene="0" aria-labelledby="title-1">
+            <div class="scene-inner">
+              <div class="scene-divider" aria-hidden="true"></div>
+              <h1 class="hero-title" id="title-1">L'Échappée</h1>
+              <p class="hero-subtitle">Un séjour hors du temps</p>
+              <a href="#reservation-anchor" class="cta-subtle" data-scroll-final>Réserver</a>
+            </div>
+          </section>
+
+          <!-- Scène 2 : Suites -->
+          <section class="scene" id="scene-2" data-scene="1" aria-labelledby="title-2">
+            <div class="scene-inner">
+              <span class="scene-index" aria-hidden="true">01</span>
+              <h2 class="scene-heading" id="title-2">Des suites pensées comme des refuges</h2>
+              <p class="scene-lead">
+                Pierre blonde, chêne fumé et lin lavé s'ouvrent sur le jardin clos,
+                dans la douceur de la lumière naturelle.
+              </p>
+            </div>
+          </section>
+
+          <!-- Scène 3 : Silence -->
+          <section class="scene" id="scene-3" data-scene="2" aria-labelledby="title-3">
+            <div class="scene-inner">
+              <span class="scene-index" aria-hidden="true">02</span>
+              <h2 class="scene-heading" id="title-3">Le luxe du silence</h2>
+              <p class="scene-lead">
+                Un bassin thermal creusé dans le basalte, à l'écart du tumulte,
+                entièrement préservé pour la sérénité des hôtes.
+              </p>
+            </div>
+          </section>
+
+          <!-- Scène 4 : Table -->
+          <section class="scene" id="scene-4" data-scene="3" aria-labelledby="title-4">
+            <div class="scene-inner">
+              <span class="scene-index" aria-hidden="true">03</span>
+              <h2 class="scene-heading" id="title-4">Une table d'exception</h2>
+              <p class="scene-lead">
+                Une gastronomie précise, façonnée par les saisons et les récoltes
+                du domaine, servie chaque soir à la bougie.
+              </p>
+            </div>
+          </section>
+
+          <!-- Scène 5 : Réservation finale -->
+          <section class="scene" id="scene-5" data-scene="4" aria-labelledby="title-5">
+            <div class="scene-inner">
+              <span class="scene-index" aria-hidden="true">04</span>
+              <h2 class="scene-heading" id="title-5">Votre évasion commence ici</h2>
+              <p class="scene-lead">
+                Douze suites confidentielles, ouvertes toute l'année sur réservation privée.
+              </p>
+              <!-- Remplacez [LIEN_RESERVATION] par l'URL de votre moteur de réservation -->
+              <a
+                href="[LIEN_RESERVATION]"
+                class="cta-primary"
+                id="final-booking-cta"
+              >
+                Réserver un séjour
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Indication discrète de défilement (s'efface après le Hero) -->
+    <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+      <span>Défiler</span>
+      <span class="scroll-cue-line"></span>
+    </div>
+
+    <!-- Pied de page minimaliste -->
+    <footer class="site-footer">
+      <span class="footer-brand">L'Échappée</span>
+      <div class="footer-meta">
+        <span>© 2026 L'Échappée</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="footer-link" href="mailto:conciergerie@lechappee-hotel.fr">
+          conciergerie@lechappee-hotel.fr
+        </a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a class="footer-link" href="#top" id="back-to-top">Haut de page</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ====================================================================
+           Références DOM & état global
+           ==================================================================== */
+        const html = document.documentElement;
+        const header = document.getElementById("site-header");
+        const progressBar = document.getElementById("scroll-progress");
+        const scrollContainer = document.getElementById("cinema-scroll");
+        const scrollCue = document.getElementById("scroll-cue");
+        const video = document.getElementById("scrub-video");
+        const scenes = Array.from(document.querySelectorAll(".scene"));
+        const chapterButtons = Array.from(document.querySelectorAll(".chapter-dot"));
+        const fallbackPlates = Array.from(document.querySelectorAll(".fallback-plate"));
+
+        // Détection de la préférence utilisateur pour la réduction des mouvements
+        const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let prefersReduced = reducedMotionQuery.matches;
+
+        // État du scrubbing vidéo & interpolation lissée
+        let videoReady = false;
+        let videoFailed = false;
+        let videoDuration = 0;
+        let currentVideoTime = 0;
+        let targetVideoTime = 0;
+        let lastFrameTime = performance.now();
+        let activeSceneIndex = 0;
+
+        // Plages de progression normalisées [0, 1] pour les 5 scènes
+        // Chaque scène dispose d'une zone d'entrée, d'un plateau lisible et d'une sortie douce.
+        const SCENE_RANGES = [
+          { start: -0.05, inEnd: 0.0, outStart: 0.12, end: 0.22 }, // Hero
+          { start: 0.17, inEnd: 0.25, outStart: 0.35, end: 0.44 }, // Suites
+          { start: 0.39, inEnd: 0.47, outStart: 0.57, end: 0.66 }, // Silence
+          { start: 0.61, inEnd: 0.69, outStart: 0.79, end: 0.87 }, // Table
+          { start: 0.83, inEnd: 0.91, outStart: 1.0, end: 1.05 },  // Réservation
+        ];
+
+        // Position cible de défilement (fraction) lorsqu'on clique sur un chapitre
+        const CHAPTER_SCROLL_TARGETS = [0, 0.29, 0.51, 0.73, 0.98];
+
+        /* ====================================================================
+           Fonctions utilitaires
+           ==================================================================== */
+        function clamp(value, min, max) {
+          return Math.min(Math.max(value, min), max);
+        }
+
+        function smoothstep(edge0, edge1, x) {
+          if (edge0 === edge1) return x >= edge1 ? 1 : 0;
+          const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
+          return t * t * (3 - 2 * t);
+        }
+
+        function getScrollProgress() {
+          const maxScroll = Math.max(
+            scrollContainer.offsetHeight - window.innerHeight,
+            1
+          );
+          const containerTop = scrollContainer.getBoundingClientRect().top + window.scrollY;
+          const raw = (window.scrollY - containerTop) / maxScroll;
+          return clamp(raw, 0, 1);
+        }
+
+        function scrollToProgress(fraction) {
+          const maxScroll = Math.max(
+            scrollContainer.offsetHeight - window.innerHeight,
+            1
+          );
+          const containerTop = scrollContainer.getBoundingClientRect().top + window.scrollY;
+          const y = containerTop + clamp(fraction, 0, 1) * maxScroll;
+          window.scrollTo({
+            top: y,
+            behavior: prefersReduced ? "auto" : "smooth",
+          });
+        }
+
+        /* ====================================================================
+           Activation du mode fallback ou réduction de mouvement
+           ==================================================================== */
+        function activateFallback() {
+          if (videoFailed) return;
+          videoFailed = true;
+          videoReady = false;
+          if (!prefersReduced) {
+            html.classList.add("is-fallback");
+          }
+        }
+
+        function applyReducedMotionState(reduced) {
+          prefersReduced = reduced;
+          if (reduced) {
+            html.classList.add("is-reduced");
+            scenes.forEach((scene) => {
+              scene.style.opacity = "";
+              scene.style.transform = "";
+              scene.classList.add("is-interactive");
+            });
+          } else {
+            html.classList.remove("is-reduced");
+            if (videoFailed) {
+              html.classList.add("is-fallback");
+            }
+          }
+        }
+
+        /* ====================================================================
+           Initialisation vidéo (SANS autoplay)
+           ==================================================================== */
+        function setupVideo() {
+          if (!video) {
+            activateFallback();
+            return;
+          }
+
+          // Garantit explicitement l'absence de lecture automatique
+          video.pause();
+          video.removeAttribute("autoplay");
+          video.muted = true;
+          video.playsInline = true;
+
+          // Timeout de sécurité : si la vidéo échoue à charger après 8s,
+          // on bascule proprement sur le fallback visuel sombre.
+          const loadTimeout = window.setTimeout(function () {
+            if (!videoReady) {
+              activateFallback();
+            }
+          }, 8000);
+
+          const onReady = function () {
+            if (videoReady) return;
+            if (Number.isFinite(video.duration) && video.duration > 0) {
+              window.clearTimeout(loadTimeout);
+              videoDuration = video.duration;
+              videoReady = true;
+              videoFailed = false;
+              html.classList.remove("is-fallback");
+              video.classList.add("is-ready");
+              // Aligne immédiatement la première frame sur la position actuelle
+              const progress = getScrollProgress();
+              const maxTime = Math.max(0, videoDuration - 0.04);
+              currentVideoTime = clamp(progress * maxTime, 0, maxTime);
+              targetVideoTime = currentVideoTime;
+              try {
+                video.currentTime = currentVideoTime;
+              } catch (_err) {
+                // Ignore si le navigateur bloque la recherche avant décodage complet
+              }
+            }
+          };
+
+          video.addEventListener("loadedmetadata", onReady, { once: true });
+          video.addEventListener("loadeddata", onReady, { once: true });
+          video.addEventListener("canplay", onReady, { once: true });
+          video.addEventListener("error", function () {
+            window.clearTimeout(loadTimeout);
+            activateFallback();
+          });
+
+          const sourceEl = video.querySelector("source");
+          if (sourceEl) {
+            sourceEl.addEventListener("error", function () {
+              window.clearTimeout(loadTimeout);
+              activateFallback();
+            });
+          }
+
+          // Déclenche le préchargement des métadonnées sans lancer de lecture
+          try {
+            if (video.readyState >= 1) {
+              onReady();
+            } else {
+              video.load();
+            }
+          } catch (_err) {
+            window.clearTimeout(loadTimeout);
+            activateFallback();
+          }
+        }
+
+        /* ====================================================================
+           Mise à jour des 5 scènes, du fallback et des indicateurs UI
+           ==================================================================== */
+        function updateUI(progress) {
+          // En-tête : surface translucide subtile dès les premiers pixels
+          header.classList.toggle("is-scrolled", window.scrollY > 32);
+
+          if (prefersReduced) return;
+
+          // Barre de progression fine sous l'en-tête
+          progressBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+
+          // Effacement doux de l'invite de défilement après le Hero
+          scrollCue.style.opacity = progress < 0.08 ? String(1 - progress / 0.08) : "0";
+
+          // Calcul de l'opacité et de la translation verticale pour chaque scène
+          let strongestIndex = 0;
+          let strongestOpacity = -1;
+
+          for (let i = 0; i < scenes.length; i += 1) {
+            const range = SCENE_RANGES[i];
+            let opacity = 0;
+            let translateY = 24;
+
+            if (progress <= range.start) {
+              opacity = 0;
+              translateY = 26;
+            } else if (progress < range.inEnd) {
+              const t = smoothstep(range.start, range.inEnd, progress);
+              opacity = t;
+              translateY = (1 - t) * 26;
+            } else if (progress <= range.outStart) {
+              opacity = 1;
+              translateY = 0;
+            } else if (progress < range.end) {
+              const t = smoothstep(range.outStart, range.end, progress);
+              opacity = 1 - t;
+              translateY = -t * 22;
+            } else {
+              opacity = 0;
+              translateY = -22;
+            }
+
+            const scene = scenes[i];
+            scene.style.opacity = opacity.toFixed(4);
+            scene.style.transform = "translate3d(0, " + translateY.toFixed(2) + "px, 0)";
+            scene.classList.toggle("is-interactive", opacity > 0.35);
+
+            if (opacity > strongestOpacity) {
+              strongestOpacity = opacity;
+              strongestIndex = i;
+            }
+          }
+
+          // Synchronisation du rail latéral et du fallback photographique
+          if (strongestIndex !== activeSceneIndex) {
+            activeSceneIndex = strongestIndex;
+
+            chapterButtons.forEach(function (btn, idx) {
+              btn.classList.toggle("is-active", idx === activeSceneIndex);
+              if (idx === activeSceneIndex) {
+                btn.setAttribute("aria-current", "step");
+              } else {
+                btn.removeAttribute("aria-current");
+              }
+            });
+
+            fallbackPlates.forEach(function (plate, idx) {
+              plate.classList.toggle("is-active", idx === activeSceneIndex);
+            });
+          }
+        }
+
+        /* ====================================================================
+           Boucle d'animation principale (interpolation exponentielle lissée)
+           Formule : current += (target - current) * (1 - Math.exp(-dt * 8));
+           ==================================================================== */
+        function tick(now) {
+          const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0), 0.05);
+          lastFrameTime = now;
+
+          const progress = getScrollProgress();
+          updateUI(progress);
+
+          if (!prefersReduced && videoReady && videoDuration > 0) {
+            const maxTime = Math.max(0, videoDuration - 0.04);
+            targetVideoTime = clamp(progress * maxTime, 0, maxTime);
+            currentVideoTime += (targetVideoTime - currentVideoTime) * (1 - Math.exp(-dt * 8));
+
+            // Évite les seeks redondants ou concurrents pour préserver la fluidité
+            if (!video.seeking && Math.abs(video.currentTime - currentVideoTime) > 0.004) {
+              try {
+                video.currentTime = clamp(currentVideoTime, 0, maxTime);
+              } catch (_err) {
+                // Ignore une éventuelle erreur transitoire de seek
+              }
+            }
+          }
+
+          window.requestAnimationFrame(tick);
+        }
+
+        /* ====================================================================
+           Navigation interactive
+           ==================================================================== */
+        chapterButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const index = Number(btn.getAttribute("data-goto"));
+            if (prefersReduced) {
+              const target = scenes[index];
+              if (target) target.scrollIntoView({ behavior: "auto" });
+            } else {
+              scrollToProgress(CHAPTER_SCROLL_TARGETS[index] || 0);
+            }
+          });
+        });
+
+        const navCta = document.getElementById("nav-cta");
+        const heroCta = document.querySelector("[data-scroll-final]");
+        const handleReserveScroll = function (event) {
+          event.preventDefault();
+          if (prefersReduced) {
+            const finalScene = scenes[4];
+            if (finalScene) finalScene.scrollIntoView({ behavior: "auto" });
+          } else {
+            scrollToProgress(0.98);
+          }
+        };
+
+        if (navCta) navCta.addEventListener("click", handleReserveScroll);
+        if (heroCta) heroCta.addEventListener("click", handleReserveScroll);
+
+        const brandLink = document.getElementById("brand-link");
+        const backToTop = document.getElementById("back-to-top");
+        const handleTop = function (event) {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        };
+
+        if (brandLink) brandLink.addEventListener("click", handleTop);
+        if (backToTop) backToTop.addEventListener("click", handleTop);
+
+        // Réaction dynamique si l'utilisateur active/désactive prefers-reduced-motion
+        if (typeof reducedMotionQuery.addEventListener === "function") {
+          reducedMotionQuery.addEventListener("change", function (e) {
+            applyReducedMotionState(e.matches);
+          });
+        }
+
+        /* ====================================================================
+           Démarrage
+           ==================================================================== */
+        applyReducedMotionState(prefersReduced);
+        if (!prefersReduced) {
+          setupVideo();
+        }
+        updateUI(getScrollProgress());
+        window.requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>
